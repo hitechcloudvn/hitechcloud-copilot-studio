@@ -1,0 +1,99 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "HiTechCloud MCP",
+    "description": "HiTechCloud customer MCP server. Lets an agent work on the signed-in customer's own HiTechCloud account: services and VPS, domains, DNS, invoices, support tickets and profile. Paid, destructive and secret-revealing tools need explicit confirmation from the user.",
+    "version": "0.1.0",
+    "contact": {
+      "name": "HiTechCloud Developers",
+      "url": "https://developers.hitechcloud.vn/mcp-khach-hang"
+    }
+  },
+  "host": "mcp.hitechcloud.vn",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "operationId": "InvokeMCP",
+        "summary": "HiTechCloud MCP server",
+        "description": "Streamable HTTP endpoint of the HiTechCloud customer MCP server. Agents discover and call the account tools through it.",
+        "x-ms-agentic-protocol": "mcp-streamable-1.0",
+        "x-ms-visibility": "advanced",
+        "responses": {
+          "200": {
+            "description": "MCP Streamable HTTP response."
+          },
+          "202": {
+            "description": "Notification accepted."
+          },
+          "400": {
+            "description": "Bad request."
+          },
+          "401": {
+            "description": "Unauthorized. Sign in again or check the personal access token."
+          },
+          "403": {
+            "description": "Forbidden. The connection lacks the scope for this tool."
+          },
+          "429": {
+            "description": "Too many requests. Retry after the Retry-After interval."
+          },
+          "503": {
+            "description": "Service temporarily unavailable."
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "oauth2-auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://mcp.hitechcloud.vn/oauth/authorize",
+      "tokenUrl": "https://mcp.hitechcloud.vn/oauth/token",
+      "scopes": {
+        "services:read": "services:read",
+        "billing:read": "billing:read",
+        "domains:read": "domains:read",
+        "dns:read": "dns:read",
+        "tickets:read": "tickets:read",
+        "account:read": "account:read"
+      }
+    }
+  },
+  "security": [
+    {
+      "oauth2-auth": [
+        "services:read",
+        "billing:read",
+        "domains:read",
+        "dns:read",
+        "tickets:read",
+        "account:read"
+      ]
+    }
+  ],
+  "x-ms-connector-metadata": [
+    {
+      "propertyName": "Website",
+      "propertyValue": "https://hitechcloud.vn"
+    },
+    {
+      "propertyName": "Privacy policy",
+      "propertyValue": "https://hitechcloud.vn/chinh-sach-bao-mat/"
+    },
+    {
+      "propertyName": "Categories",
+      "propertyValue": "AI;IT Operations"
+    }
+  ]
+}
