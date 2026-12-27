@@ -1,0 +1,35 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "api_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "Personal access token",
+          "description": "A HiTechCloud personal access token (hbuat_...). Create it at my.hitechcloud.vn > API & MCP or in AI Hub > MCP HiTechCloud của tôi.",
+          "tooltip": "Paste the token only, without 'Bearer'. The agent gets the token's scopes.",
+          "constraints": {
+            "tabIndex": 1,
+            "clearText": false,
+            "required": "true"
+          }
+        }
+      }
+    },
+    "iconBrandColor": "#0A2E7A",
+    "capabilities": [],
+    "policyTemplateInstances": [
+      {
+        "templateId": "setheader",
+        "title": "Send the personal access token as a bearer token",
+        "parameters": {
+          "x-ms-apimTemplateParameter.name": "Authorization",
+          "x-ms-apimTemplateParameter.value": "Bearer @connectionParameters('api_key')",
+          "x-ms-apimTemplateParameter.existsAction": "override",
+          "x-ms-apimTemplate-policySection": "Request"
+        }
+      }
+    ],
+    "publisher": "HiTechCloud",
+    "stackOwner": "HiTechCloud"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "token": {
+        "type": "oauthSetting",
+        "oAuthSettings": {
+          "identityProvider": "oauth2generic",
+          "clientId": "REPLACE_WITH_CLIENT_ID",
+          "scopes": [
+            "services:read",
+            "billing:read",
+            "domains:read",
+            "dns:read",
+            "tickets:read",
+            "account:read"
+          ],
+          "redirectMode": "Global",
+          "redirectUrl": "https://global.consent.azure-apim.net/redirect",
+          "properties": {
+            "IsFirstParty": "False",
+            "IsOnbehalfofLoginSupported": false
+          },
+          "customParameters": {
+            "authorizationUrlTemplate": {
+              "value": "https://mcp.hitechcloud.vn/oauth/authorize"
+            },
+            "authorizationUrlQueryStringTemplate": {
+              "value": "?resource=https%3A%2F%2Fmcp.hitechcloud.vn%2Fmcp&client_id={ClientId}&response_type=code&redirect_uri={RedirectUrl}&scope={Scopes}&state={State}&code_challenge={CodeChallenge}&code_challenge_method=S256"
+            },
+            "tokenUrlTemplate": {
+              "value": "https://mcp.hitechcloud.vn/oauth/token"
+            },
+            "tokenBodyTemplate": {
+              "value": "resource=https%3A%2F%2Fmcp.hitechcloud.vn%2Fmcp&client_id={ClientId}&grant_type=authorization_code&code={Code}&redirect_uri={RedirectUrl}&code_verifier={CodeVerifier}"
+            },
+            "refreshUrlTemplate": {
+              "value": "https://mcp.hitechcloud.vn/oauth/token"
+            },
+            "refreshBodyTemplate": {
+              "value": "resource=https%3A%2F%2Fmcp.hitechcloud.vn%2Fmcp&client_id={ClientId}&grant_type=refresh_token&refresh_token={RefreshToken}"
+            }
+          }
+        },
+        "uiDefinition": {
+          "displayName": "HiTechCloud ID",
+          "description": "Sign in with HiTechCloud ID and choose the permissions to grant.",
+          "tooltip": "Sign in with your HiTechCloud customer account.",
+          "constraints": {
+            "required": "true",
+            "hidden": "false"
+          }
+        }
+      }
+    },
+    "iconBrandColor": "#0A2E7A",
+    "capabilities": [],
+    "publisher": "HiTechCloud",
+    "stackOwner": "HiTechCloud"
+  }
+}
