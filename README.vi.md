@@ -1,16 +1,20 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho Copilot Studio: Cho agent Microsoft Copilot Studio truy cập tài khoản HiTechCloud của khách"></p>
 
-# HiTechCloud cho Microsoft Copilot Studio
+# HiTechCloud cho Copilot Studio
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-copilot-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-copilot-studio/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Cho agent [Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/) truy cập tài
-khoản [HiTechCloud](https://hitechcloud.vn) của khách đang đăng nhập (dịch vụ, VPS, tên miền, DNS, hoá đơn,
-ticket) qua MCP khách hàng `https://mcp.hitechcloud.vn/mcp`.
+Cho agent [Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/) truy cập tài khoản [HiTechCloud](https://hitechcloud.vn) của khách đang đăng nhập qua MCP khách hàng `https://mcp.hitechcloud.vn/mcp`. Copilot Studio thêm máy chủ bằng **trình hướng dẫn MCP** hoặc **custom connector của Power Platform**. Repo này chỉ cách làm theo trình hướng dẫn đó và có sẵn hai connector để nhập.
 
-Copilot Studio hỗ trợ MCP qua Streamable HTTP, thêm bằng **trình hướng dẫn MCP** hoặc **custom connector
-của Power Platform**. Repo hướng dẫn trình hướng dẫn và kèm hai custom connector dùng ngay:
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-copilot-studio-vi.pptx), [PDF](docs/presentation/hitechcloud-copilot-studio-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Các cách kết nối: Trình hướng dẫn MCP; Connector OAuth; Connector token; Quản trị kiểm soát"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Mở Tools → Điền thông tin → Xác thực → Tạo kết nối → Thêm vào agent"></p>
+
+## Hai connector làm sẵn
 
 | Thư mục | Xác thực | Khi nào dùng |
 |---|---|---|
@@ -76,6 +80,9 @@ thay đổi.
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-copilot-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-copilot-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python -m pip install jsonschema json5 ruff
 python scripts/check_repo.py   # schema chính thức PowerPlatformConnectors + quy tắc MCP và OAuth
@@ -88,4 +95,10 @@ Schema chính thức có từ trước MCP nên `x-ms-agentic-protocol` do scrip
 Tài liệu: https://developers.hitechcloud.vn/mcp-khach-hang ·
 [Connect your agent to an existing MCP server](https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent)
 
-Giấy phép: [MIT](LICENSE)
+## Giấy phép
+
+MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

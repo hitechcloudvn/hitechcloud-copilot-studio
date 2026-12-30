@@ -1,17 +1,20 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for Copilot Studio: Give a Microsoft Copilot Studio agent access to a customer's HiTechCloud account"></p>
 
-# HiTechCloud for Microsoft Copilot Studio
+# HiTechCloud for Copilot Studio
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-copilot-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-copilot-studio/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-Give a [Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/) agent access to the
-signed-in customer's [HiTechCloud](https://hitechcloud.vn) account (services and VPS, domains, DNS, invoices,
-support tickets) through the customer MCP server `https://mcp.hitechcloud.vn/mcp`.
+Give a [Microsoft Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/) agent access to the signed-in customer's [HiTechCloud](https://hitechcloud.vn) account through the customer MCP server `https://mcp.hitechcloud.vn/mcp`. Copilot Studio can add the server with its **MCP onboarding wizard** or as a **Power Platform custom connector**. This repository explains the wizard and ships two connectors to import.
 
-Copilot Studio supports MCP servers over the Streamable HTTP transport, added either with the **MCP
-onboarding wizard** or as a **Power Platform custom connector**. This repository documents the wizard and
-ships two ready custom connectors:
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-copilot-studio-en.pptx), [PDF](docs/presentation/hitechcloud-copilot-studio-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Connection options: MCP wizard; OAuth connector; Token connector; Admin control"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Open Tools → Fill in → Authenticate → Create connection → Add to agent"></p>
+
+## Two ready connectors
 
 | Folder | Authentication | When to use |
 |---|---|---|
@@ -77,6 +80,9 @@ scopes; edit `scopes` to add `services:manage`, `dns:manage`, ... if the agent m
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-copilot-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-copilot-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python -m pip install jsonschema json5 ruff
 python scripts/check_repo.py   # official PowerPlatformConnectors schemas + MCP and OAuth rules
@@ -89,4 +95,10 @@ The official schemas predate MCP, so `x-ms-agentic-protocol` is checked by the s
 Docs: https://developers.hitechcloud.vn/mcp-khach-hang ·
 [Connect your agent to an existing MCP server](https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent)
 
-License: [MIT](LICENSE)
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
